@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="pbx-config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div id="admin-login" class="overlay show">
+    <div style="background:#151821;border:1px solid #2a2f42;border-radius:12px;padding:16px;display:grid;gap:8px;">
+      <div class="tile-title">Admin Login</div>
+      <input id="admin-email" type="email" placeholder="Email" style="padding:8px;border-radius:8px;border:1px solid #2a2f42;background:#111319;color:#e6e6e6;">
+      <input id="admin-pass" type="password" placeholder="Password" style="padding:8px;border-radius:8px;border:1px solid #2a2f42;background:#111319;color:#e6e6e6;">
+      <button id="admin-login-btn" class="btn neon">Login</button>
+      <div id="admin-login-msg" class="hint">Masukkan kredensial admin</div>
+    </div>
+  </div>
+  <div class="topbar">
+    <div class="brand">Dashboard</div>
+    <div class="admin-row">
+      <a href="index.html" class="btn">Home</a>
+    </div>
+  </div>
+  <div class="content">
+    <div class="card-grid">
+      <div class="card"><div class="tile-title">PS1</div><div id="ps1-stat" class="tile-sub">IDLE</div><div class="admin-row" style="margin-top:8px;"><button class="btn" data-ps="ps1" data-act="start30">START 30m</button><button class="btn" data-ps="ps1" data-act="start60">START 60m</button><button class="btn" data-ps="ps1" data-act="start120">START 120m</button><button class="btn" data-ps="ps1" data-act="custom">CUSTOM</button><button class="btn" data-ps="ps1" data-act="stop">STOP</button><button class="btn" data-ps="ps1" data-act="add15">+15m</button><button class="btn" data-ps="ps1" data-act="reset">RESET</button></div></div>
+      <div class="card"><div class="tile-title">PS2</div><div id="ps2-stat" class="tile-sub">IDLE</div><div class="admin-row" style="margin-top:8px;"><button class="btn" data-ps="ps2" data-act="start30">START 30m</button><button class="btn" data-ps="ps2" data-act="start60">START 60m</button><button class="btn" data-ps="ps2" data-act="start120">START 120m</button><button class="btn" data-ps="ps2" data-act="custom">CUSTOM</button><button class="btn" data-ps="ps2" data-act="stop">STOP</button><button class="btn" data-ps="ps2" data-act="add15">+15m</button><button class="btn" data-ps="ps2" data-act="reset">RESET</button></div></div>
+      <div class="card"><div class="tile-title">PS3</div><div id="ps3-stat" class="tile-sub">IDLE</div><div class="admin-row" style="margin-top:8px;"><button class="btn" data-ps="ps3" data-act="start30">START 30m</button><button class="btn" data-ps="ps3" data-act="start60">START 60m</button><button class="btn" data-ps="ps3" data-act="start120">START 120m</button><button class="btn" data-ps="ps3" data-act="custom">CUSTOM</button><button class="btn" data-ps="ps3" data-act="stop">STOP</button><button class="btn" data-ps="ps3" data-act="add15">+15m</button><button class="btn" data-ps="ps3" data-act="reset">RESET</button></div></div>
+      <div class="card"><div class="tile-title">PS4</div><div id="ps4-stat" class="tile-sub">IDLE</div><div class="admin-row" style="margin-top:8px;"><button class="btn" data-ps="ps4" data-act="start30">START 30m</button><button class="btn" data-ps="ps4" data-act="start60">START 60m</button><button class="btn" data-ps="ps4" data-act="start120">START 120m</button><button class="btn" data-ps="ps4" data-act="custom">CUSTOM</button><button class="btn" data-ps="ps4" data-act="stop">STOP</button><button class="btn" data-ps="ps4" data-act="add15">+15m</button><button class="btn" data-ps="ps4" data-act="reset">RESET</button></div></div>
+      <div class="card"><div class="tile-title">PS5</div><div id="ps5-stat" class="tile-sub">IDLE</div><div class="admin-row" style="margin-top:8px;"><button class="btn" data-ps="ps5" data-act="start30">START 30m</button><button class="btn" data-ps="ps5" data-act="start60">START 60m</button><button class="btn" data-ps="ps5" data-act="start120">START 120m</button><button class="btn" data-ps="ps5" data-act="custom">CUSTOM</button><button class="btn" data-ps="ps5" data-act="stop">STOP</button><button class="btn" data-ps="ps5" data-act="add15">+15m</button><button class="btn" data-ps="ps5" data-act="reset">RESET</button></div></div>
+    </div>
+    <div class="chart-box" style="margin-top:16px;">
+      <div class="admin-row" style="margin-bottom:12px;"><button id="dash-day" class="btn neon">Harian</button><button id="dash-month" class="btn">Bulanan</button></div>
+      <canvas id="usage-chart" width="640" height="320"></canvas>
+    </div>
+    <div style="margin-top:16px;">
+      <div class="tile-title">Laporan</div>
+      <div class="admin-row" style="margin-bottom:12px;">
+        <button id="filter-day" class="btn neon">Harian</button>
+        <button id="filter-month" class="btn">Bulanan</button>
+        <button id="filter-custom" class="btn">Custom</button>
+        <input id="custom-start" type="date" style="padding:8px;border-radius:8px;border:1px solid #2a2f42;background:#111319;color:#e6e6e6;">
+        <input id="custom-end" type="date" style="padding:8px;border-radius:8px;border:1px solid #2a2f42;background:#111319;color:#e6e6e6;">
+        <button id="apply-custom" class="btn">Terapkan</button>
+        <button id="print" class="btn neon">Cetak PDF</button>
+      </div>
+      <table id="table" style="width:100%; border-collapse: collapse; margin-top:12px;">
+        <thead><tr><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">PS</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Mulai</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Selesai</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Durasi</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Total</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="print-area" style="display:none; padding:16px;">
+        <div style="font-size:18px; font-weight:700; margin-bottom:8px;">Laporan Transaksi</div>
+        <div id="print-range" class="hint" style="margin-bottom:12px;"></div>
+        <table style="width:100%; border-collapse: collapse;">
+          <thead><tr><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">PS</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Mulai</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Selesai</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Durasi</th><th style="text-align:left; padding:8px; border-bottom:1px solid #2a2f42;">Total</th></tr></thead>
+          <tbody id="print-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    function fmt(t){ return String(t).padStart(2,"0"); }
+    function fmtRemain(start, dur){ const r = Math.max(0, dur - (Date.now() - start)); const h = Math.floor(r/3600000); const m = Math.floor((r%3600000)/60000); return `${fmt(h)}:${fmt(m)}`; }
+    function updatePS(id, data){ const el = document.getElementById(id+"-stat"); if(!data || data.status!=="running"){ el.textContent="IDLE"; return; } el.textContent="RUNNING "+fmtRemain(data.start_time, data.duration); }
+    function bindActions(){
+      Array.from(document.querySelectorAll("[data-ps][data-act]")).forEach(b=>{
+        b.addEventListener("click", ()=>{
+          const ps = b.getAttribute("data-ps"); const act = b.getAttribute("data-act");
+          if(act==="start30"){ DB.set(`/ps_sessions/${ps}`, { status:"running", start_time: Date.now(), duration: 30*60000 }); }
+          else if(act==="start60"){ DB.set(`/ps_sessions/${ps}`, { status:"running", start_time: Date.now(), duration: 60*60000 }); }
+          else if(act==="start120"){ DB.set(`/ps_sessions/${ps}`, { status:"running", start_time: Date.now(), duration: 120*60000 }); }
+          else if(act==="custom"){ const m = parseInt(prompt("Menit kustom")||"0",10); if(m>0){ const start=Date.now(); DB.set(`/ps_sessions/${ps}`, { status:"running", start_time: start, duration: m*60000 }); const total=Math.round((m/60)*15000); DB.push(`/transactions`, { ps_id: ps, start_time:start, end_time:null, duration_seconds: m*60, price_per_hour: 15000, total_price: total }); } }
+          else if(act==="stop"){ DB.set(`/ps_sessions/${ps}/status`, "ended"); }
+          else if(act==="add15"){ DB.get(`/ps_sessions/${ps}/duration`, d=>{ const v = parseInt(d||0,10)+15*60000; DB.set(`/ps_sessions/${ps}/duration`, v); }); }
+          else if(act==="reset"){ DB.set(`/ps_sessions/${ps}`, null); }
+        });
+      });
+    }
+    function setup(){
+      ["ps1","ps2","ps3","ps4","ps5"].forEach(id=>{ DB.on(`/ps_sessions/${id}`, v=> updatePS(id, v||null)); });
+    }
+    function gate(){
+      const overlay = document.getElementById("admin-login");
+      function setLogged(ok){ overlay.style.display = ok ? "none":"flex"; }
+      firebase.auth().onAuthStateChanged(u=>{ setLogged(!!u); });
+      document.getElementById("admin-login-btn").addEventListener("click", ()=>{
+        const email = document.getElementById("admin-email").value.trim();
+        const pass = document.getElementById("admin-pass").value.trim();
+        const msg = document.getElementById("admin-login-msg");
+        msg.textContent="Memproses...";
+        firebase.auth().signInWithEmailAndPassword(email, pass).then(()=>{ msg.textContent="Berhasil"; setLogged(true); }).catch(e=>{ msg.textContent="Gagal: "+(e?.message||""); });
+      });
+    }
+    function chartSetup(){
+      const ctx = document.getElementById("usage-chart").getContext("2d");
+      let range="day"; let chart=null;
+      function labelsNow(){
+        const now = new Date(); const lbl=[];
+        if(range==="day"){ for(let i=6;i>=0;i--){ const d=new Date(now); d.setDate(now.getDate()-i); lbl.push(`${fmt(d.getMonth()+1)}-${fmt(d.getDate())}`); } }
+        else { for(let i=5;i>=0;i--){ const d=new Date(now); d.setMonth(now.getMonth()-i); lbl.push(`${d.getFullYear()}-${fmt(d.getMonth()+1)}`); } }
+        return lbl;
+      }
+      function render(data){
+        if(chart) chart.destroy();
+        chart = new Chart(ctx, { type:"bar", data:{ labels: labelsNow(), datasets:[{ label:"Jam", data, backgroundColor:"#1463ff" }] }, options:{ responsive:false, scales:{ y:{ beginAtZero:true } } } });
+      }
+      function agg(){
+        DB.on(`/transactions`, trx=>{
+          const now = new Date(); const map = {};
+          labelsNow().forEach(k=> map[k]=0);
+          Object.values(trx||{}).forEach(t=>{
+            const d = new Date(t.start_time||Date.now());
+            const kDay = `${fmt(d.getMonth()+1)}-${fmt(d.getDate())}`;
+            const kMon = `${d.getFullYear()}-${fmt(d.getMonth()+1)}`;
+            const h = (t.duration_seconds||0)/3600;
+            if(range==="day" && map[kDay]!=null) map[kDay]+=h;
+            if(range==="month" && map[kMon]!=null) map[kMon]+=h;
+          });
+          render(Object.values(map));
+        });
+      }
+      document.getElementById("dash-day").addEventListener("click", ()=>{ range="day"; agg(); });
+      document.getElementById("dash-month").addEventListener("click", ()=>{ range="month"; agg(); });
+      agg();
+    }
+    function fmtTs(ts){ const d=new Date(ts||0); return `${d.getFullYear()}-${fmt(d.getMonth()+1)}-${fmt(d.getDate())} ${fmt(d.getHours())}:${fmt(d.getMinutes())}`; }
+    function loadReports(){
+      let range="day";
+      let customRange = { start:null, end:null };
+      function render(list){
+        const tbody = document.getElementById("tbody"); tbody.innerHTML="";
+        const now=new Date();
+        list.filter(x=>{
+          const d=new Date(x.start_time||0);
+          if(range==="day") return d.toDateString()===now.toDateString();
+          if(range==="month") return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+          if(range==="custom"){ if(!customRange.start||!customRange.end) return false; const sd=new Date(customRange.start); const ed=new Date(customRange.end); return d>=sd && d<=new Date(ed.getFullYear(), ed.getMonth(), ed.getDate(), 23,59,59,999); }
+          return false;
+        }).forEach(x=>{
+          const tr=document.createElement("tr");
+          tr.innerHTML=`<td style="padding:8px;">${x.ps_id||"-"}</td><td style="padding:8px;">${fmtTs(x.start_time)}</td><td style="padding:8px;">${fmtTs(x.end_time)}</td><td style="padding:8px;">${Math.round((x.duration_seconds||0)/60)} menit</td><td style="padding:8px;">${String(x.total_price||0)}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+      DB.on(`/transactions`, data=> render(Object.values(data||{})));
+      document.getElementById("filter-day").addEventListener("click", ()=>{ range="day"; DB.on(`/transactions`, data=> render(Object.values(data||{}))); });
+      document.getElementById("filter-month").addEventListener("click", ()=>{ range="month"; DB.on(`/transactions`, data=> render(Object.values(data||{}))); });
+      document.getElementById("filter-custom").addEventListener("click", ()=>{ range="custom"; });
+      document.getElementById("apply-custom").addEventListener("click", ()=>{
+        customRange.start = document.getElementById("custom-start").value;
+        customRange.end = document.getElementById("custom-end").value;
+        DB.on(`/transactions`, data=> render(Object.values(data||{})));
+      });
+      document.getElementById("print").addEventListener("click", ()=>{
+        DB.on(`/transactions`, data=>{
+          const list = Object.values(data||{}); const now=new Date();
+          const filtered = list.filter(x=>{
+            const d=new Date(x.start_time||0);
+            if(range==="day") return d.toDateString()===now.toDateString();
+            if(range==="month") return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+            if(range==="custom"){ if(!customRange.start||!customRange.end) return false; const sd=new Date(customRange.start); const ed=new Date(customRange.end); return d>=sd && d<=new Date(ed.getFullYear(), ed.getMonth(), ed.getDate(), 23,59,59,999); }
+            return false;
+          });
+          const tbody=document.getElementById("print-tbody"); tbody.innerHTML="";
+          let ttl=0;
+          filtered.forEach(x=>{
+            const tr=document.createElement("tr");
+            tr.innerHTML=`<td style="padding:8px;">${x.ps_id||"-"}</td><td style="padding:8px;">${fmtTs(x.start_time)}</td><td style="padding:8px;">${fmtTs(x.end_time)}</td><td style="padding:8px;">${Math.round((x.duration_seconds||0)/60)} menit</td><td style="padding:8px;">${String(x.total_price||0)}</td>`;
+            tbody.appendChild(tr);
+            ttl += parseInt(x.total_price||0,10)||0;
+          });
+          const pr=document.getElementById("print-range");
+          pr.textContent = range==="day" ? "Laporan Harian"
+            : range==="month" ? "Laporan Bulanan"
+            : `Laporan Custom ${customRange.start||""} s/d ${customRange.end||""}`;
+          const summary=document.createElement("div");
+          summary.style.marginTop="8px"; summary.textContent = "Total Pendapatan: Rp"+ttl.toLocaleString("id-ID");
+          document.getElementById("print-area").appendChild(summary);
+          const opt = { margin:       0.5, filename:     `laporan-${range}.pdf`, image:        { type: 'jpeg', quality: 0.98 }, html2canvas:  { scale: 2 }, jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' } };
+          html2pdf().from(document.getElementById("print-area")).set(opt).save().then(()=> summary.remove());
+        });
+      });
+    }
+    gate(); bindActions(); setup(); chartSetup(); loadReports();
+  </script>
+</body>
+</html>

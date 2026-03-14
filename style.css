@@ -1,0 +1,17 @@
+html, body { margin:0; padding:0; background:#0f1115; color:#e6e6e6; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; background:#151821; border-bottom:1px solid #232636; }
+.brand { font-weight:700; }
+.content { padding:24px; }
+.overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:9999; display:none; align-items:center; justify-content:center; }
+.overlay.show { display:flex; animation: fadeIn 300ms ease; }
+.btn { background:#1e2432; border:2px solid #32374e; color:#e6e6e6; padding:10px 16px; border-radius:10px; font-size:18px; }
+.btn.neon { background:#0f4cff; border-color:#2a74ff; }
+.card-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:16px; }
+.card { background: linear-gradient(135deg, #1b2030 0%, #121520 100%); border:2px solid #2a2f42; border-radius:16px; padding:16px; display:grid; gap:6px; text-align:center; }
+.tile-title { font-size:28px; font-weight:700; }
+.tile-sub { font-size:16px; color:#b5bdd6; }
+.timer-panel { position:fixed; right:12px; bottom:12px; background:#151821; border:1px solid #2a2f42; border-radius:10px; padding:8px 12px; display:flex; gap:12px; align-items:center; z-index:10; }
+.hint { color:#9fa6c0; }
+.blink { animation: blink 1000ms step-start infinite; }
+@keyframes blink { 50% { opacity:0.2; } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
